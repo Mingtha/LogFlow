@@ -1,0 +1,112 @@
+{
+    "name": "logflow",
+    "displayName": "LogFlow",
+    "description": "LogFlow for VSCode with real-time command output",
+    "version": "1.0.0",
+    "engines": {
+        "vscode": "^1.98.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "viewsContainers": {
+            "panel": [
+                {
+                    "id": "logflow-panel",
+                    "title": "LogFlow",
+                    "icon": "$(output)"
+                }
+            ]
+        },
+        "views": {
+            "logflow-panel": [
+                {
+                    "id": "logflow",
+                    "name": "Logger",
+                    "type": "webview"
+                }
+            ]
+        },
+        "configuration": {
+            "title": "LogFlow",
+            "properties": {
+                "logflow.maxLines": {
+                    "type": "number",
+                    "default": 1000,
+                    "description": "Maximum number of lines to keep in the log"
+                },
+                "logflow.fontSize": {
+                    "type": "number",
+                    "default": 11,
+                    "minimum": 8,
+                    "maximum": 20,
+                    "description": "Font size for log display (px)"
+                },
+                "logflow.lineHeight": {
+                    "type": "number",
+                    "default": 1.2,
+                    "minimum": 1,
+                    "maximum": 2,
+                    "description": "Line height for log display"
+                },
+                "logflow.levelRegex": {
+                    "type": "object",
+                    "default": {
+                        "debug": "\\b[Dd][Ee][Bb][Uu][Gg]\\b|\\s+D\\s+",
+                        "info": "\\b[Ii][Nn][Ff][Oo]\\b|\\s+I\\s+",
+                        "warn": "\\b[Ww][Aa][Rr][Nn]([Ii][Nn][Gg])?\\b|\\s+W\\s+",
+                        "error": "\\b[Ee][Rr][Rr][Oo][Rr]?\\b|\\s+E\\s+",
+                        "fatal": "\\b[Ff][Aa][Tt][Aa][Ll]\\b|\\s+F\\s+"
+                    },
+                    "description": "Regular expressions for matching log levels",
+                    "patternProperties": {
+                        "^[a-zA-Z]+$": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "logflow.encoding": {
+                    "type": "string",
+                    "default": "utf8",
+                    "enum": [
+                        "utf8",
+                        "utf16le",
+                        "ascii",
+                        "latin1",
+                        "base64",
+                        "hex"
+                    ],
+                    "description": "Character encoding for command output (Node.js supported encodings)"
+                }
+            }
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./ && npm run copy-webview",
+        "copy-webview": "xcopy \"src\\webview\\*\" \"out\\webview\\\" /E /I /Y 2>nul || cp -r src/webview/* out/webview/ 2>/dev/null || true",
+        "watch": "tsc -watch -p ./",
+        "pretest": "npm run compile && npm run lint",
+        "lint": "eslint src --ext ts",
+        "test": "node ./out/test/runTest.js",
+        "package": "vsce package"
+    },
+    "devDependencies": {
+        "@types/vscode": "^1.98.0",
+        "@types/node": "18.x",
+        "@typescript-eslint/eslint-plugin": "^6.0.0",
+        "@typescript-eslint/parser": "^6.0.0",
+        "eslint": "^8.45.0",
+        "typescript": "^5.1.0",
+        "vsce": "^2.21.0"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/yourusername/logflow"
+    }
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'none'; style-src {{cspSource}} 'unsafe-inline'; script-src {{cspSource}} 'unsafe-inline';"
+        />
+        <link href="{{styleUri}}" rel="stylesheet" />
+        <title>LogFlow</title>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <!-- 时间戳开关 -->
+                <div class="checkbox-group">
+                    <input type="checkbox" id="timestampCheck" checked />
+                    <label for="timestampCheck">TIME</label>
+                </div>
+
+                <!-- 命令输入 -->
+                <div class="command-container">
+                    <div class="command-input-container">
+                        <input type="text" id="commandInput" placeholder="Enter command..." />
+                        <button id="toggleBtn" title="Execute Command">▶</button>
+                    </div>
+                </div>
+
+                <!-- 日志级别 -->
+                <select id="levelSelect">
+                    <option value="all">All</option>
+                    <option value="debug">Debug+</option>
+                    <option value="info">Info+</option>
+                    <option value="warn">Warn+</option>
+                    <option value="error">Error+</option>
+                    <option value="fatal">Fatal</option>
+                </select>
+
+                <!-- 搜索 -->
+                <div class="search-container">
+                    <div class="search-input-container">
+                        <input type="text" id="searchInput" placeholder="Search..." />
+                        <div class="search-options">
+                            <button class="search-option-btn" id="caseSensitiveBtn" title="Match Case">Aa</button>
+                            <button class="search-option-btn" id="wholeWordBtn" title="Match Whole Word">W</button>
+                            <button class="search-option-btn" id="regexBtn" title="Use Regular Expression">.*</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="log-output" id="logOutput"></div>
+        </div>
+
+        <!-- 右键菜单 -->
+        <div class="context-menu" id="contextMenu">
+            <div class="context-menu-item" id="clearLogsItem">
+                <span>Clear Logs</span>
+            </div>
+            <div class="context-menu-item" id="copyAllItem">
+                <span>Copy All</span>
+            </div>
+            <div class="context-menu-item" id="selectAllItem">
+                <span>Select All</span>
+            </div>
+        </div>
+
+        <!-- 模块脚本 -->
+        <script src="{{coreStateManagerUri}}"></script>
+        <script src="{{coreMessageHandlerUri}}"></script>
+        <script src="{{uiLogRendererUri}}"></script>
+        <script src="{{uiContextMenuUri}}"></script>
+        <script src="{{uiSearchFilterUri}}"></script>
+
+        <!-- 主应用脚本 -->
+        <script src="{{scriptUri}}"></script>
+    </body>
+</html>
